@@ -1,0 +1,13 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# local config - never commit real values
+.env
+
+# editor / OS noise
+.DS_Store
+.idea/
+.vscode/
