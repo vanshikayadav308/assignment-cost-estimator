@@ -13,8 +13,8 @@ Loom walkthrough: **ADD YOUR LOOM LINK HERE**
 You need Python 3.10 or newer. Nothing else: no database, no Node, no API keys.
 
 ```bash
-git clone <this repository's URL>
-cd <repository folder>/backend
+git clone https://github.com/vanshikayadav308/assignment-cost-estimator.git
+cd assignment-cost-estimator/backend
 
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
