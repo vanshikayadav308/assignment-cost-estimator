@@ -1,0 +1,105 @@
+/* Palette: slate ink on cool paper, one teal accent. Tags use three distinct hues
+   because they carry meaning (taxable cash / benefit in kind / not taxable). */
+:root {
+  --paper: #f3f5f7;
+  --card: #ffffff;
+  --ink: #1c2733;
+  --muted: #5c6b79;
+  --line: #d9e0e6;
+  --accent: #0e6b73;
+  --accent-ink: #ffffff;
+  --danger: #a3261f;
+  --danger-bg: #fdecea;
+  --cash: #7a4b00;      --cash-bg: #fdf0d5;
+  --bik: #23467a;       --bik-bg: #e3edfb;
+  --exempt: #1d5c36;    --exempt-bg: #e0f3e7;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.top, .tabs, main, footer { max-width: 1180px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+.top { padding-top: 28px; }
+.top h1 { margin: 0 0 4px; font: 600 1.9rem/1.2 Georgia, "Times New Roman", serif; }
+.top p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+.tabs { display: flex; gap: 4px; margin-top: 20px; border-bottom: 1px solid var(--line); }
+.tabs button {
+  border: 0; background: none; padding: 10px 16px; font: inherit; color: var(--muted);
+  border-bottom: 3px solid transparent; cursor: pointer; margin-bottom: -1px;
+}
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 3px solid #7fb7bc; outline-offset: 2px;
+}
+
+main { padding-top: 20px; padding-bottom: 20px; }
+.layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+.card h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.card h3 { margin: 20px 0 8px; font-size: 1rem; }
+.muted, small { color: var(--muted); }
+small { display: block; font-size: 0.82rem; line-height: 1.35; margin-top: 3px; }
+
+fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+label { display: block; margin-bottom: 12px; font-size: 0.92rem; }
+input, select {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; color: var(--ink);
+  background: #fff; border: 1px solid #aab6c1; border-radius: 6px;
+}
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-bg); }
+.field-error { color: var(--danger); font-size: 0.85rem; margin-top: 3px; }
+.banner { background: var(--danger-bg); color: var(--danger); border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+.primary {
+  width: 100%; padding: 11px 14px; font: inherit; font-weight: 600; color: var(--accent-ink);
+  background: var(--accent); border: 0; border-radius: 6px; cursor: pointer;
+}
+.primary:disabled { opacity: .6; cursor: progress; }
+.inline-controls { max-width: 320px; }
+
+/* Summary figures */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.figure { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.figure .value { font: 600 1.7rem/1.2 Georgia, serif; }
+.figure .label { color: var(--muted); font-size: 0.85rem; }
+.toolbar { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.toolbar label { margin: 0; min-width: 170px; }
+
+/* The cost table */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 8px 10px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child, th.tagcol, td.tagcol { text-align: left; }
+thead th { font-weight: 600; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tr.section th { text-align: left; background: #eaf0f3; font-size: 0.95rem; }
+tr.subtotal td { font-weight: 600; border-top: 1px solid #98a7b4; }
+tr.grand td { font-weight: 700; font-size: 1rem; border-top: 2px solid var(--ink); border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .note { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; font-weight: 400; max-width: 54ch; }
+.links { display: block; font-size: 0.78rem; margin-top: 3px; font-weight: 400; }
+.links a { margin-right: 10px; color: var(--accent); }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.76rem; white-space: nowrap; }
+.tag.cash { color: var(--cash); background: var(--cash-bg); }
+.tag.bik { color: var(--bik); background: var(--bik-bg); }
+.tag.exempt { color: var(--exempt); background: var(--exempt-bg); }
+
+details { margin-top: 10px; }
+summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.working table { max-width: 560px; }
+.working td:first-child { width: 60%; }
+ul.plain { padding-left: 20px; margin: 6px 0 0; }
+ul.plain li { margin-bottom: 6px; }
+.callout { border-left: 4px solid var(--accent); background: #eaf4f5; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0; }
+
+/* Immigration */
+.req { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.req:last-child { border-bottom: 0; }
+.cost-table td:last-child, .cost-table th:last-child { text-align: right; }
+footer { color: var(--muted); font-size: 0.85rem; padding-bottom: 32px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { .tabs button { transition: color .15s, border-color .15s; } }

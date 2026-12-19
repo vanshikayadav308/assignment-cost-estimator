@@ -1,0 +1,123 @@
+{% load static %}<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignment cost estimate: Switzerland to UK</title>
+  <link rel="stylesheet" href="{% static 'estimator/style.css' %}">
+</head>
+<body>
+  <header class="top">
+    <h1>What will this assignment cost?</h1>
+    <p>Employer cost and immigration steps for sending an employee from Switzerland to the UK. An exercise, not tax advice.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-cost" aria-controls="panel-cost" aria-selected="true">Cost estimate</button>
+    <button role="tab" id="tab-immigration" aria-controls="panel-immigration" aria-selected="false" tabindex="-1">Immigration</button>
+  </div>
+
+  <main>
+    <section id="panel-cost" role="tabpanel" aria-labelledby="tab-cost" class="layout">
+      <form id="cost-form" class="card" novalidate>
+        <h2>Assignment details</h2>
+        <div id="form-error" class="banner" role="alert" hidden></div>
+
+        <fieldset>
+          <legend>Route</legend>
+          <label>Home country
+            <select name="home_country"></select>
+            <small>This version covers one route: Switzerland to the UK.</small>
+          </label>
+          <label>Home city
+            <select name="home_city"></select>
+            <small>Used for the hypothetical Swiss tax. Zürich city, no church tax.</small>
+          </label>
+          <label>Host country
+            <select name="host_country"></select>
+          </label>
+          <label>Assignment start
+            <input name="assignment_start" type="date">
+            <small>The first UK tax year starts on 6 April.</small>
+          </label>
+          <label>Assignment length
+            <select name="assignment_years"></select>
+            <small>Up to 2 years: the limit of the Swiss certificate of coverage that keeps the employee in Swiss social security.</small>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Home pay (CHF a year)</legend>
+          <label>Base salary
+            <input name="base_salary_chf" inputmode="decimal" autocomplete="off">
+          </label>
+          <label>Bonus
+            <input name="bonus_chf" inputmode="decimal" autocomplete="off">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Assignment benefits</legend>
+          <label>Housing in London (£ a month)
+            <input name="housing_monthly_gbp" inputmode="decimal" autocomplete="off">
+            <small>Rent the employer pays directly to the landlord.</small>
+          </label>
+          <label>Relocation allowance (CHF, year 1)
+            <input name="relocation_allowance_chf" inputmode="decimal" autocomplete="off">
+            <small>A fixed cash sum paid to the employee.</small>
+          </label>
+          <label>Moving costs (£, year 1)
+            <input name="moving_costs_gbp" inputmode="decimal" autocomplete="off">
+            <small>Flights and shipping.</small>
+          </label>
+          <label>Temporary housing (£, year 1)
+            <input name="temporary_housing_gbp" inputmode="decimal" autocomplete="off">
+            <small>For example a serviced apartment for the first weeks.</small>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Exchange rate and checks</legend>
+          <label>CHF per £1
+            <input name="fx_chf_per_gbp" inputmode="decimal" autocomplete="off">
+            <small>Held fixed for every year.</small>
+          </label>
+          <label>Swiss income tax override (CHF a year, optional)
+            <input name="hypothetical_swiss_tax_override_chf" inputmode="decimal" autocomplete="off" placeholder="Leave empty to calculate">
+            <small>Paste the figure from the <a href="https://swisstaxcalculator.estv.admin.ch/#/calculator/income-wealth-tax" target="_blank" rel="noopener noreferrer">ESTV tax calculator</a> to use it instead.</small>
+          </label>
+        </fieldset>
+
+        <button type="submit" class="primary">Calculate cost</button>
+      </form>
+
+      <div id="results" aria-live="polite">
+        <div class="card empty">
+          <h2>Your estimate will appear here</h2>
+          <p>The form is filled with the example assignment. Choose <b>Calculate cost</b> to see the table.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-immigration" role="tabpanel" aria-labelledby="tab-immigration" hidden>
+      <div class="card">
+        <h2>Immigration</h2>
+        <div class="inline-controls">
+          <label>Sponsor size
+            <select id="sponsor-size"></select>
+            <small>Sets the Immigration Skills Charge.</small>
+          </label>
+        </div>
+        <p class="muted">Assignment length and start date come from the Cost estimate tab.</p>
+      </div>
+      <div id="immigration-body" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    Every figure and requirement links to the official page it came from. Rates are 2026/27 unless a row says otherwise.
+  </footer>
+
+  <script src="{% static 'estimator/app.js' %}"></script>
+</body>
+</html>
